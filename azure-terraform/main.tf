@@ -37,7 +37,7 @@ resource "azurerm_public_ip" "public_ip" {
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   allocation_method   = "Static"
-  sku                = "Standard"
+  sku                 = "Standard"
 }
 
 resource "azurerm_network_security_group" "nsg" {
@@ -61,11 +61,11 @@ resource "azurerm_network_security_group" "nsg" {
     name                       = "Frontend"
     priority                   = 110
     direction                  = "Inbound"
-    access                    = "Allow"
+    access                     = "Allow"
     protocol                   = "Tcp"
-    source_port_range         = "*"
-    destination_port_range    = "3000"
-    source_address_prefix     = "*"
+    source_port_range          = "*"
+    destination_port_range     = "3000"
+    source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
 
@@ -73,11 +73,11 @@ resource "azurerm_network_security_group" "nsg" {
     name                       = "Backend"
     priority                   = 120
     direction                  = "Inbound"
-    access                    = "Allow"
+    access                     = "Allow"
     protocol                   = "Tcp"
-    source_port_range         = "*"
-    destination_port_range    = "5000"
-    source_address_prefix     = "*"
+    source_port_range          = "*"
+    destination_port_range     = "5000"
+    source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
 }
@@ -105,6 +105,9 @@ resource "azurerm_linux_virtual_machine" "vm" {
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
   size                = var.vm_size
+  zone                = "1"
+  secure_boot_enabled = true
+  vtpm_enabled        = true
 
   admin_username = var.admin_username
 
@@ -126,8 +129,8 @@ resource "azurerm_linux_virtual_machine" "vm" {
 
   source_image_reference {
     publisher = "Canonical"
-    offer     = "0001-com-ubuntu-server-jammy"
-    sku       = "22_04-lts-gen2"
+    offer     = "ubuntu-24_04-lts"
+    sku       = "server"
     version   = "latest"
   }
 

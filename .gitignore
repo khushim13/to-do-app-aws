@@ -32,3 +32,23 @@ backend/.env
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Terraform
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/terraform.tfvars
+**/*.tfplan
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+
