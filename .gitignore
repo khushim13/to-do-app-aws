@@ -52,3 +52,10 @@ node_modules/
 # OS
 .DS_Store
 
+
+# Generated Ansible files
+ansible/inventory.ini
+ansible/group_vars/**/terraform.yml
+
+# Local Ansible Vault secrets
+ansible/group_vars/**/vault.yml
